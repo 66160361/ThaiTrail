@@ -387,7 +387,7 @@ function ProfilePage() {
               }}
             >
               <BookmarkIcon filled={activeTab === 'saved'} color={activeTab === 'saved' ? '#544434' : '#877462'} />
-              <span>Saved Places</span>
+              <span>สถานที่ที่บันทึกไว้</span>
             </button>
           </div>
 

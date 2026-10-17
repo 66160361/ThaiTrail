@@ -25,5 +25,14 @@ try {
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
+    if (php_sapi_name() !== 'cli') {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'success' => false,
+            'message' => 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ (Database connection error: ' . $e->getMessage() . ')'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
     throw $e;
 }
