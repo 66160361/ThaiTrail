@@ -261,11 +261,6 @@ function SearchPage() {
     setPage(1);
   };
 
-  const applyFilters = () => {
-    setPage(1);
-    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="tt-search-page-root">
       <Navbar />
@@ -431,11 +426,6 @@ function SearchPage() {
                 </button>
               </div>
             </div>
-
-            {/* Submit Action Button */}
-            <button className="tt-search-submit-btn" onClick={applyFilters}>
-              ดูผลลัพธ์ ({filteredPlaces.length})
-            </button>
           </aside>
 
           {/* Right Results Column */}
