@@ -70,6 +70,12 @@ export function AuthProvider({ children }) {
     return data.user;
   }, [setAndCacheUser]);
 
+  const loginAsGuest = useCallback(async () => {
+    const data = await api.auth.guest();
+    setAndCacheUser(data.user);
+    return data.user;
+  }, [setAndCacheUser]);
+
   const register = useCallback(async (userData) => {
     const data = await api.auth.register(userData);
     setAndCacheUser(data.user);
@@ -101,7 +107,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, register, logout, markOnboarded, updateUser }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, loginAsGuest, register, logout, markOnboarded, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
@@ -109,6 +115,6 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
-  if (!ctx) return { user: null, loading: false, login: null, loginWithGoogle: null, register: null, logout: null, markOnboarded: null, updateUser: null };
+  if (!ctx) return { user: null, loading: false, login: null, loginWithGoogle: null, loginAsGuest: null, register: null, logout: null, markOnboarded: null, updateUser: null };
   return ctx;
 };

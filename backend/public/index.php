@@ -83,6 +83,7 @@ $routes = [
     'POST /api/auth/logout' => [AuthController::class, 'logout'],
     'GET /api/auth/me' => [AuthController::class, 'me'],
     'POST /api/auth/google' => [AuthController::class, 'google'],
+    'POST /api/auth/guest' => [AuthController::class, 'guest'],
     'GET /api/user/interests' => [UserInterestController::class, 'index'],
     'POST /api/user/interests' => [UserInterestController::class, 'store'],
     'GET /api/user/profile' => [AuthController::class, 'profile'],

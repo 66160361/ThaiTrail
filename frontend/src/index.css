@@ -1917,6 +1917,29 @@ a {
   margin-top: 0.75rem;
 }
 
+.guest-login-btn {
+  margin-top: 0.75rem;
+  max-width: 100%;
+  height: 40px;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3c4043;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.guest-login-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.guest-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ─── Landing responsive ──────────────────────────────────── */
 @media (min-width: 768px) {
   .landing-panel {

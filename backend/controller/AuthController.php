@@ -91,6 +91,35 @@ class AuthController
         ];
     }
 
+    /**
+     * POST /api/auth/guest
+     * สร้างบัญชี guest ใหม่ (แยกข้อมูลแต่ละคน) สำหรับให้ผู้ทดสอบเข้าใช้งานโดยไม่ต้องใช้อีเมล
+     */
+    public function guest(array $params, array $body): array
+    {
+        $suffix = bin2hex(random_bytes(6));
+        $name = 'Guest ' . strtoupper(substr($suffix, 0, 4));
+        $email = 'guest_' . $suffix . '@guest.thaitrail.local';
+
+        $stmt = $this->pdo->prepare('INSERT INTO users (name, email) VALUES (?, ?)');
+        $stmt->execute([$name, $email]);
+        $userId = (int) $this->pdo->lastInsertId();
+
+        $_SESSION['user_id'] = $userId;
+
+        return [
+            'success' => true,
+            'user' => [
+                'id' => $userId,
+                'name' => $name,
+                'email' => $email,
+                'avatar_url' => '',
+                'onboarded' => 0,
+                'is_guest' => true,
+            ],
+        ];
+    }
+
     public function logout(array $params, array $body): array
     {
         $_SESSION = [];

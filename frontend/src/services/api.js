@@ -63,6 +63,7 @@ export const api = {
     logout: () => request('POST', '/auth/logout'),
     me: () => request('GET', '/auth/me'),
     google: (idToken) => request('POST', '/auth/google', { id_token: idToken }),
+    guest: () => request('POST', '/auth/guest'),
   },
   user: {
     getInterests: () => request('GET', '/user/interests'),

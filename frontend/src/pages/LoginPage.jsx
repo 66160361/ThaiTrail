@@ -11,7 +11,7 @@ const GOOGLE_CLIENT_ID =
 
 function LoginPage() {
   const navigate = useNavigate();
-  const { loginWithGoogle, user, loading } = useAuth();
+  const { loginWithGoogle, loginAsGuest, user, loading } = useAuth();
   const [authError, setAuthError] = useState('');
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [buttonWidth, setButtonWidth] = useState(() => {
@@ -69,6 +69,20 @@ function LoginPage() {
     }
   }, [navigate, loginWithGoogle]);
 
+  const handleGuestLogin = useCallback(async () => {
+    setAuthError('');
+    setIsAuthenticating(true);
+
+    try {
+      await loginAsGuest();
+      navigate('/onboarding', { replace: true });
+    } catch (error) {
+      setAuthError(error.message || 'ไม่สามารถเข้าใช้งานแบบ Guest ได้');
+    } finally {
+      setIsAuthenticating(false);
+    }
+  }, [navigate, loginAsGuest]);
+
   const handleLoginError = useCallback((message) => {
     setAuthError(message || 'ไม่สามารถเริ่ม Google Sign-In ได้');
   }, []);
@@ -93,7 +107,17 @@ function LoginPage() {
             width={buttonWidth}
           />
 
-          {isAuthenticating ? <p className="auth-hint">กำลังตรวจสอบบัญชี Google...</p> : null}
+          <button
+            type="button"
+            className="guest-login-btn"
+            onClick={handleGuestLogin}
+            disabled={isAuthenticating}
+            style={{ width: buttonWidth }}
+          >
+            เข้าใช้งานแบบ Guest
+          </button>
+
+          {isAuthenticating ? <p className="auth-hint">กำลังเข้าสู่ระบบ...</p> : null}
           {authError ? <p className="auth-error">{authError}</p> : null}
         </section>
       </section>
